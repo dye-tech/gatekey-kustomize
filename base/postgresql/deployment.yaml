@@ -19,10 +19,20 @@ spec:
         app.kubernetes.io/name: gatekey
         app.kubernetes.io/component: postgresql
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
       containers:
         - name: postgresql
-          image: postgres:15-alpine
+          image: cgr.dev/chainguard/postgres:latest@sha256:4b5e0683b9fd66c840608fb8411b8d45f91f14b4e796bb09019e54c6f5e0e336
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           ports:
             - name: postgresql
               containerPort: 5432

@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: wireguard-hub
-          image: dyetech/gatekey-wireguard-hub:1.5.0
+          image: dyetech/gatekey-wireguard-hub:1.15.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: wireguard
